@@ -1,0 +1,55 @@
+Cross Region Replication:
+
+1] Create an s3 bucket in n.virginia & Ohio.
+2] Come to n.virginia -> Management -> Create replication -> Name -> Apply all -> Browse ohio bucket -> Create -> Destination change -> intelligent -> Save 
+3] Lifecycle Config
+
+
+Load Balancer:
+
+1] Create 3 instance 8 gp3 [Linux,redhat,ubuntu] -> Subnet 1a 1b 1c -> Inbound rules ssh, http -> 22,80
+2] Install apache on all packages
+
+Linux:
+yum install httpd -y
+cd /var/www/html/
+echo "This is my first server" > index.html
+ll
+systemctl start httpd
+systemctl enable httpd
+cd
+yum install curl
+curl http://local host 
+
+Redhat:
+dnf install httpd -y
+cd /var/www/html/
+echo "This is my first server" > index.html
+ll
+cd
+systemctl start httpd
+systemctl enable httpd
+curl http://local host 
+
+Ubuntu:
+apt install ^C
+apt update -y
+apt install apache2 -y
+cd /var/www/html/
+echo "This is my first server" > index.html
+ll
+cd
+systemctl start apache2
+systemctl enable apache2
+apt install curl -y
+curl http://local host
+
+Now Add those servers into the groups:
+
+1] Target group -> Name -> Next -> Select all machine -> Create
+2] Load balancer -> Create -> Appl -> Name -> Select 1a 1b 1c -> Select security group and target -> Create 
+3] Dns link copy paste
+
+
+Autoscaling:
+
